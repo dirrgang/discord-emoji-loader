@@ -6,3 +6,27 @@ Possibly an edge case only relevant to me, but I wanted to download a bunch of D
 Basically you open Discord's web client and start a network capture within Firefox while browsing the available emojis in the emoji finder. Then you save that as .har file, which contains all the URLs of the requested emojis.
 
 This script extracts the URLs and downloads them. ezpz
+
+## ⚠️ Keep the HAR file private
+
+A HAR capture contains **every request header** of the session, including the `Authorization`
+header with your **Discord account token** and your cookies. Anyone who gets the file can take
+over your account.
+
+- Never upload, share or commit the HAR file (`*.har` is ignored by git here).
+- Delete it as soon as the download is done.
+- If you shared one by accident, change your Discord password, which invalidates the token.
+
+## Usage
+
+```sh
+pip install -r requirements.txt
+python main.py capture.har --folder emojis/
+```
+
+Only Discord CDN emoji URLs (`cdn.discordapp.com/emojis/…`, `media.discordapp.net/emojis/…`) are
+downloaded; API requests in the capture are ignored. Size parameters are removed to fetch the
+original image, while `animated=true` is kept so animated emojis are not saved as a still frame.
+Files are named by emoji id.
+
+Tests: `python -m unittest discover -s tests -t .`
