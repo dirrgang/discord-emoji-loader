@@ -7,7 +7,7 @@ Basically you open Discord's web client and start a network capture within Firef
 
 This script extracts the URLs and downloads them. ezpz
 
-## ⚠️ Keep the HAR file private
+## Security: keep the HAR file private
 
 A HAR capture contains **every request header** of the session, including the `Authorization`
 header with your **Discord account token** and your cookies. Anyone who gets the file can take
