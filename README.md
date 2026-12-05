@@ -29,4 +29,10 @@ downloaded; API requests in the capture are ignored. Size parameters are removed
 original image, while `animated=true` is kept so animated emojis are not saved as a still frame.
 Files are named by emoji id.
 
+With `--names`, files are named after the emoji (`partyblob.webp`) where the capture contains its
+name. Emoji URLs alone carry no name; the names come from emoji lists in API responses, which the
+web client loads for example under *Server Settings → Emoji*, so open that page while recording.
+Emojis without a known name keep their id; a name used twice gets the id appended
+(`wave_123….webp`).
+
 Tests: `python -m unittest discover -s tests -t .`
