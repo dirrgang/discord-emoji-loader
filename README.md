@@ -19,6 +19,8 @@ over your account.
 
 ## Usage
 
+Requires Python 3.10 or newer.
+
 ```sh
 pip install -r requirements.txt
 python main.py capture.har --folder emojis/
